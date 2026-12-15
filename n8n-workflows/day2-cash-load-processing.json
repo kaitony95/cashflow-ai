@@ -1,0 +1,373 @@
+{
+  "name": "CashFlow AI - Day 2 Cash Load Processing",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cashflow/cash-load",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -416,
+        48
+      ],
+      "id": "120b8d24-64a9-4b45-ae04-030b817429ec",
+      "name": "Webhook",
+      "webhookId": "bbea60a7-1005-4c94-8ee4-aba47dda755f"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fb3b86a5-6749-494b-9182-db190c1a30a3",
+              "name": "=atm_id",
+              "value": "={{ $json.body.atm_id }}",
+              "type": "string"
+            },
+            {
+              "id": "d15116cf-f7ca-4917-863c-bc5aa073e584",
+              "name": "=denomination",
+              "value": "={{ $json.body.denomination }}",
+              "type": "number"
+            },
+            {
+              "id": "cabc4dbb-21f7-491f-9e08-c626e72befef",
+              "name": "=bill_count",
+              "value": "={{ $json.body.bill_count }}",
+              "type": "number"
+            },
+            {
+              "id": "f3b61612-23d8-43d3-b88f-3afc803148fe",
+              "name": "=currency",
+              "value": "={{ $json.body.currency }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -208,
+        48
+      ],
+      "id": "739479ce-dce8-4ac6-98cf-6f6d400ab30a",
+      "name": "Normalize ATM Input"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "e1df7207-3ab6-481c-94fe-f957135acd6b",
+              "leftValue": "={{ $json.atm_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "228e47ff-76d8-4254-9517-ee6b0bab8119",
+              "leftValue": "={{ $json.bill_count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "7889b57e-0a29-49fd-a7d7-357c381ab061",
+              "leftValue": "={{ $json.denomination }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "ab053585-27ee-4e07-bd26-ac36aee58b85",
+              "leftValue": "={{ $json.currency }}",
+              "rightValue": "CAD",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        16,
+        48
+      ],
+      "id": "942fef7f-57f9-430c-b46c-0fe6dd90094b",
+      "name": "Check ATM Input"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/cash-loads/calculate",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "atm_id",
+              "value": "={{ $json.atm_id }}"
+            },
+            {
+              "name": "denomination",
+              "value": "={{ $json.denomination }}"
+            },
+            {
+              "name": "bill_count",
+              "value": "={{ $json.bill_count }}"
+            },
+            {
+              "name": "currency",
+              "value": "={{ $json.currency }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        -128
+      ],
+      "id": "1e2522a0-f10b-47de-9056-f2dfe0527197",
+      "name": "Calculate Cash via FastAPI"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        688,
+        -224
+      ],
+      "id": "24dc8245-59aa-4673-b759-c099a8ae6f30",
+      "name": "Return Success"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a5a23d16-89e7-456f-9717-b35b1b5a1d21",
+              "name": "validation_status",
+              "value": "invalid",
+              "type": "string"
+            },
+            {
+              "id": "a3a3b0fc-bfb8-4071-a072-bd04432167c9",
+              "name": "message",
+              "value": "ATM input failed preliminary validation",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        144
+      ],
+      "id": "162f2aec-223c-4e7b-b4bc-35ca21d70e3f",
+      "name": "Create Validation Error"
+    },
+    {
+      "parameters": {
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        464,
+        144
+      ],
+      "id": "a168b155-ef6f-493d-a6ad-43d59c3f89a4",
+      "name": "Return Validation Error"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "4f5536bd-e9af-4b3c-b259-49c45d82ef36",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        464,
+        -128
+      ],
+      "id": "2260345a-cd8c-4589-a7f7-3f0c3dba473d",
+      "name": "Check FastAPI Response"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        688,
+        -32
+      ],
+      "id": "5f93fdc5-29e2-42d9-990f-ce8bb6cda8c8",
+      "name": "Return Backend Error"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize ATM Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize ATM Input": {
+      "main": [
+        [
+          {
+            "node": "Check ATM Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check ATM Input": {
+      "main": [
+        [
+          {
+            "node": "Calculate Cash via FastAPI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Validation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Cash via FastAPI": {
+      "main": [
+        [
+          {
+            "node": "Check FastAPI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Validation Error": {
+      "main": [
+        [
+          {
+            "node": "Return Validation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check FastAPI Response": {
+      "main": [
+        [
+          {
+            "node": "Return Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Backend Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e0b88923-0ba3-4cbb-a0a7-7bc5b16c259f",
+  "meta": {
+    "instanceId": "94df4d0f1e76fb577724ef428684a5d6048e8700a943f626e1f322c099671430"
+  },
+  "nodeGroups": [],
+  "id": "pV0hBoAnpQ2jr1gi",
+  "tags": []
+}

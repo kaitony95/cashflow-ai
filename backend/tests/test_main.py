@@ -1,9 +1,7 @@
 from fastapi.testclient import TestClient
-
 from backend.app.main import app
 
 client = TestClient(app)
-
 
 def test_health_endpoint():
     response = client.get("/health")
@@ -14,9 +12,8 @@ def test_health_endpoint():
         "service": "cashflow-api",
     }
 
-
 def test_root_endpoint():
     response = client.get("/")
 
     assert response.status_code == 200
-    assert response.json()["version"] == "0.1.0"
+    assert response.json()["version"] == "0.2.0"
