@@ -1,0 +1,12 @@
+ATM CASH REPLENISHMENT RECEIPT
+
+Terminal: ATM-001
+Date: 2026-12-15
+Currency: CAD
+
+Cash Loaded:
+100 Dollar Bills: 25
+50 Dollar Bills: 40
+20 Dollar Bills: 100
+
+Reported Total: CAD 6,500

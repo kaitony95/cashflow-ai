@@ -1,5 +1,6 @@
-import os
+
 import getpass
+import os
 
 import psycopg
 
@@ -15,7 +16,6 @@ with psycopg.connect(
     dbname=db_name,
     user=db_user,
     password=password,
-) as connection:
-    with connection.cursor() as cursor:
-        cursor.execute("SELECT current_database()")
-        print("Connected database:", cursor.fetchone()[0])
+) as connection, connection.cursor() as cursor:
+    cursor.execute("SELECT current_database()")
+    print("Connected database:", cursor.fetchone()[0])

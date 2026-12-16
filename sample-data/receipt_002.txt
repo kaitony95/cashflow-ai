@@ -1,0 +1,10 @@
+REPLENISHMENT COMPLETE
+
+Machine ID: ATM-002
+15 December 2026
+
+CAD $50 x 30
+CAD $20 x 50
+CAD $10 x 40
+
+Loaded Amount: $2,900 CAD

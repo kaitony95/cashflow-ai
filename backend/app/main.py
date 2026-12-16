@@ -1,7 +1,16 @@
+import logging
 from typing import Literal
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from openai import OpenAIError
 from pydantic import BaseModel, Field, field_validator
+
+from backend.app.processing import (
+    ProcessingResult,
+    process_receipt,
+)
+
+logger = logging.getLogger(__name__)
 
 
 app = FastAPI(
@@ -48,6 +57,12 @@ class CashLoadResponse(BaseModel):
     cash_total: int
     validation_status: str
 
+class ReceiptTextRequest(BaseModel):
+    text: str = Field(
+        min_length=10,
+        max_length=20000,
+    )
+
 
 @app.get("/")
 def root():
@@ -80,3 +95,22 @@ def calculate_cash_load(data: CashLoadRequest):
         cash_total=total,
         validation_status="valid",
     )
+
+
+@app.post(
+    "/api/receipts/extract",
+    response_model=ProcessingResult,
+)
+def extract_receipt_endpoint(
+    request: ReceiptTextRequest,
+):
+    try:
+        result = process_receipt(request.text)
+        return result
+
+    except (OpenAIError, ValueError):
+        logger.exception("Receipt extraction failed")
+        raise HTTPException(
+            status_code=502,
+            detail="AI extraction service failed",
+        )

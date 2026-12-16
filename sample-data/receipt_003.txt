@@ -1,0 +1,9 @@
+ATM CASH LOAD
+Terminal: ATM-003
+Date: 2026-12-15
+Currency: CAD
+
+$100 notes: 10
+$50 notes: 20
+
+Reported Total: CAD 2,500
