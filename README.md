@@ -149,6 +149,34 @@ The LLM extracts the data, while Python independently validates the financial am
 A receipt with inconsistent totals is marked `review_required`.
 
 
+### Day 4 — FastAPI Hardening & Refactoring
+
+Improved the maintainability and reliability of
+the CashFlow AI backend.
+
+**Improvements:**
+- Organized API endpoints using FastAPI APIRouter.
+- Separated HTTP routing from business logic.
+- Standardized upstream error responses.
+- Added explicit handling for AI service timeouts.
+- Added automated API failure-path tests.
+- Verified backward compatibility with Day 2 endpoints.
+- Improved Swagger/OpenAPI documentation.
+
+**API Error Handling:**
+
+| HTTP Status | Description |
+|---|---|
+| 200 | Successful API processing |
+| 422 | Invalid request |
+| 502 | AI upstream failure |
+| 503 | AI service unavailable |
+| 504 | AI upstream timeout |
+
+Business validation failures are returned in
+the validation result and may still use HTTP 200.
+
+
 ## Demo Screenshots
 
 ### AI-Powered Receipt Extraction

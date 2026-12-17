@@ -4,7 +4,7 @@ from backend.app.main import app
 
 client = TestClient(app)
 
-def test_health_endpoint():
+def test_01_health_endpoint():
     response = client.get("/health")
 
     assert response.status_code == 200
@@ -13,7 +13,7 @@ def test_health_endpoint():
         "service": "cashflow-api",
     }
 
-def test_root_endpoint():
+def test_02_root_endpoint():
     response = client.get("/")
 
     assert response.status_code == 200

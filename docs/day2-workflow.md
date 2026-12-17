@@ -394,14 +394,14 @@ Record observed results after testing; do not mark a case as passed based only o
 
 | Test ID | Scenario | ATM ID | Denomination | Bill Count | Currency | Expected HTTP Status at Webhook | Expected Result | Actual Result | Status |
 |---|---|---|---:|---:|---|---|---|---|---|
-| TC01 | Valid cash load | ATM-001 | 100 | 25 | CAD | 200 | `cash_total = 2500` | Pending | Not Run |
-| TC02 | Negative bill count | ATM-001 | 100 | -5 | CAD | 400 | Preliminary validation error | Pending | Not Run |
-| TC03 | Another valid cash load | ATM-002 | 50 | 40 | CAD | 200 | `cash_total = 2000` | Pending | Not Run |
-| TC04 | Invalid denomination | ATM-003 | 123 | 10 | CAD | 422 | FastAPI validation error passed through n8n | Pending | Not Run |
-| TC05 | Empty ATM ID | *(empty string)* | 100 | 25 | CAD | 400 | Preliminary validation error | Pending | Not Run |
-| TC06 | Invalid ATM ID format | INVALID-001 | 100 | 25 | CAD | 422 | FastAPI validation error passed through n8n | Pending | Not Run |
-| TC07 | Invalid currency | ATM-001 | 100 | 25 | USD | 400 | Preliminary validation error | Pending | Not Run |
-| TC08 | Zero bill count | ATM-001 | 100 | 0 | CAD | 400 | Preliminary validation error | Pending | Not Run |
+| TC01 | Valid cash load | ATM-001 | 100 | 25 | CAD | 200 | `cash_total = 2500` | [HTTP Response](images/day2-tc01-http_response.png) [n8n Result](images/day2-tc01-n8n_result.png) | Pass |
+| TC02 | Negative bill count | ATM-001 | 100 | -5 | CAD | 400 | Preliminary validation error | [HTTP Response](images/day2-tc02-http_response.png) [n8n Result](images/day2-tc02-n8n_result.png) | Pass |
+| TC03 | Another valid cash load | ATM-002 | 50 | 40 | CAD | 200 | `cash_total = 2000` | [HTTP Response](images/day2-tc03-http_response.png) [n8n Result](images/day2-tc03-n8n_result.png) | Pass |
+| TC04 | Invalid denomination | ATM-003 | 123 | 10 | CAD | 422 | FastAPI validation error passed through n8n | [HTTP Response](images/day2-tc04-http_response.png) [n8n Result](images/day2-tc04-n8n_result.png) | Pass |
+| TC05 | Empty ATM ID | *(empty string)* | 100 | 25 | CAD | 400 | Preliminary validation error | [HTTP Response](images/day2-tc05-http_response.png) [n8n Result](images/day2-tc05-n8n_result.png) | Pass |
+| TC06 | Invalid ATM ID format | INVALID-001 | 100 | 25 | CAD | 422 | FastAPI validation error passed through n8n | [HTTP Response](images/day2-tc06-http_response.png) [n8n Result](images/day2-tc06-n8n_result.png) | Pass |
+| TC07 | Invalid currency | ATM-001 | 100 | 25 | USD | 400 | Preliminary validation error | [HTTP Response](images/day2-tc07-http_response.png) [n8n Result](images/day2-tc07-n8n_result.png) | Pass |
+| TC08 | Zero bill count | ATM-001 | 100 | 0 | CAD | 400 | Preliminary validation error | [HTTP Response](images/day2-tc08-http_response.png) [n8n Result](images/day2-tc08-n8n_result.png) | Pass |
 
 **Test note:** TC04 and TC06 expect HTTP 422 *at the webhook* only when the HTTP Request node has **Never Error** and **Include Response Headers and Status** enabled, and the backend-error response node sends the received body and status code. Without this handling, n8n may fail the execution and return an HTTP 500 response.
 
