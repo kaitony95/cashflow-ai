@@ -6,7 +6,7 @@ CashFlow AI is a portfolio project demonstrating how Python, AI-powered document
 
 The project simulates an ATM cash replenishment process in which staff submit cash-load information or receipt text. The system validates the information, calculates cash totals, and identifies discrepancies requiring manual review.
 
-**Project Status:** Prototype — Day 3 development
+**Project Status:** Prototype — Day 5 development
 
 ---
 
@@ -532,6 +532,8 @@ Actual test results should be recorded in the relevant technical documentation.
 
 - [Day 2 — n8n Cash Load Processing](docs/day2-workflow.md)
 - [Day 3 — AI Receipt Extraction](docs/day3-ai-extraction.md)
+- [Day 4 — FastAPI Hardening & Refactoring](docs/day4-test-results.md)
+- [Day 5 — PostgreSQL Persistence](docs/day5-database-design.md)
 
 ### Workflow Exports
 
@@ -575,8 +577,8 @@ Therefore, this system should not be used to process real financial records with
 | Day 1 | Development environment | Completed |
 | Day 2 | Webhook and cash-load API automation | Completed |
 | Day 3 | AI extraction and validation | Completed |
-| Day 4 | Backend architecture and API improvements | Planned |
-| Day 5 | PostgreSQL schema and persistence | Planned |
+| Day 4 | Backend architecture and API improvements | Completed |
+| Day 5 | PostgreSQL schema and persistence | Completed |
 | Day 6 | Error handling, security and idempotency | Planned |
 | Day 7 | End-to-end structured data pipeline | Planned |
 | Day 8–14 | OCR, document processing, human review and reporting | Planned |
