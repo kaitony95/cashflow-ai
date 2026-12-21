@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from backend.app.routers import cash_loads, receipts
+from backend.app.routers import cash_loads, receipts, persistence
 
 app = FastAPI(
     title="CashFlow AI API",
@@ -15,6 +15,7 @@ app = FastAPI(
 
 app.include_router(cash_loads.router)
 app.include_router(receipts.router)
+app.include_router(persistence.router)
 
 
 class HealthResponse(BaseModel):

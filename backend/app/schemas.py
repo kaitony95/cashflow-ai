@@ -77,6 +77,22 @@ class ReceiptTextRequest(BaseModel):
     )
 
 
+class ReceiptItemResponse(BaseModel):
+    denomination: int
+    bill_count: int
+
+
+class StoredReceiptResponse(BaseModel):
+    id: int
+    atm_id: str
+    receipt_date: str
+    currency: str
+    calculated_total: int | None
+    reported_total: int | None
+    validation_status: str
+    items: list[ReceiptItemResponse]
+
+
 class ErrorResponse(BaseModel):
     error_code: str
     message: str
