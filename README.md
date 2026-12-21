@@ -177,6 +177,26 @@ Business validation failures are returned in
 the validation result and may still use HTTP 200.
 
 
+### Day 5 — PostgreSQL Persistence
+
+Added relational database persistence for ATM
+cash replenishment records.
+
+**Features:**
+
+- PostgreSQL integration with SQLAlchemy.
+- Relational models for ATMs, receipts,
+  denomination items and audit logs.
+- Database schema migrations using Alembic.
+- Receipt insert and query operations.
+- Dedicated persistence API endpoints.
+- Automated tests against a separate test database.
+
+**Documentation:**
+
+[Day 5 Database Design](docs/day5-database-design.md)
+
+
 ## Demo Screenshots
 
 ### AI-Powered Receipt Extraction
@@ -263,8 +283,22 @@ A future workflow will connect receipt ingestion, extraction, validation, review
 ```text
 cashflow-ai/
 │
+├── alembic/
+│   ├── versions/
+│
 ├── backend/
 │   ├── app/
+│   │   ├── db/
+│   │   │   ├── __init__.py
+│   │   │   ├── base.py
+│   │   │   ├── database.py
+│   │   │   ├── models.py
+│   │   │   └── repositories.py
+│   │   ├── routers/
+│   │   │   ├── __init__.py
+│   │   │   ├── cash_loads.py
+│   │   │   ├── persistence.py
+│   │   │   └── receipts.py
 │   │   ├── __init__.py
 │   │   ├── main.py
 │   │   ├── schemas.py
@@ -276,12 +310,14 @@ cashflow-ai/
 │   │   ├── test_main.py
 │   │   ├── test_cash_loads.py
 │   │   ├── test_receipt_validation.py
-│   │   └── test_receipt_api.py
+│   │   ├── test_receipt_api.py
+│   │   └── test_db_repositories.py
 │   │
 │   ├── scripts/
 │   │   ├── check_openai_connection.py
 │   │   ├── demo_receipt_extraction.py
-│   │   └── demo_processing.py
+│   │   ├── demo_processing.py
+│   │   └── check_db_connection.py
 │   │
 │   └── requirements.txt
 │
@@ -295,16 +331,17 @@ cashflow-ai/
 │   └── day2-cash-load-processing.json
 │
 ├── docs/
+│   ├── images/
 │   ├── day2-workflow.md
-│   └── day3-ai-extraction.md
+│   ├── day3-ai-extraction.md
+│   ├── day4-test-results.md
+│   └── day5-database-design.md
 │
 ├── docker-compose.yml
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
-
-The structure above represents the intended organization after completing Day 3. Include only files that actually exist in your repository.
 
 ---
 
